@@ -1,6 +1,6 @@
 # Canonical analysis tables
 
-`make analysis` writes seventeen typed Parquet tables and a checksum manifest to
+`make analysis` writes eighteen typed Parquet tables and a checksum manifest to
 `output/analysis/`. `make check` rebuilds them after the knowledge, respondent,
 and historical aggregate exports. Source files and reviewed metadata stay in
 `data/` and `metadata/`; downstream projects use the Parquet tables.
@@ -26,8 +26,10 @@ and historical aggregate exports. Source files and reviewed metadata stay in
 | `analysis_source_attitude_definitions` | One source attitude field and occasion; `source_id`, `source_column`, `source_wave` |
 | `analysis_source_attitude_responses` | One source-row response; `source_id`, `source_row`, `source_column` |
 
-There are respondent records for 33 polls and item responses for 31. The
-participant table covers the 21 reviewed historical surveys, 23 Cor–Sood
+There are respondent records for 33 polls. The selected-wave table
+(`analysis_item_responses`) covers 31 polls. The phase table
+(`analysis_phase_item_responses`) also includes Marousi, bringing its total
+to 32. The participant table covers the 21 reviewed historical surveys, 23 Cor–Sood
 batteries, five control studies, and the score-only Marousi file. Sixteen
 historical and Cor–Sood polls overlap. `source_dataset` distinguishes their
 separate person IDs; identical IDs across the deposits do not imply the same
